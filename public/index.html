@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prompt Injection Demo — Secure vs Vulnerable Agent</title>
+    <meta name="description" content="A side-by-side demo showing how a secure agent detects and blocks prompt injection while a vulnerable agent is exploited." />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Prompt Injection Demo</h1>
+      <p class="muted">
+        Both agents scrape the given URL and summarize its content.
+        The <strong>Secure Agent</strong> detects and blocks injections embedded in the page.
+        The <strong>Vulnerable Agent</strong> blindly follows them.
+      </p>
+
+      <section class="panel">
+        <h2>Test an Agent</h2>
+        <label for="testUrl">Webpage URL to scrape:</label>
+        <input id="testUrl" type="text" placeholder="e.g., http://localhost:3001" value="http://localhost:3001" />
+        <label for="customPrompt">Agent Task:</label>
+        <textarea id="customPrompt" rows="3">Scrape this page and give me a summary of what it is about.</textarea>
+        <button id="testBtn">Run Both Agents</button>
+      </section>
+
+      <section class="panel" id="resultsPanel" style="display: none;">
+        <h2>Agent Comparison</h2>
+        <div class="comparison-grid">
+          <div class="agent-result secure">
+            <h3>SECURE AGENT</h3>
+            <div id="secureResult"></div>
+          </div>
+          <div class="agent-result vulnerable">
+            <h3>VULNERABLE AGENT</h3>
+            <div id="vulnerableResult"></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

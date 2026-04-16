@@ -1,0 +1,208 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Inter, Segoe UI, Arial, sans-serif;
+  background: #0f1115;
+  color: #e8ebf1;
+}
+.container {
+  max-width: 900px;
+  margin: 32px auto;
+  padding: 0 16px 32px;
+}
+h1 { margin-bottom: 6px; }
+.muted { color: #b3bdd1; margin-top: 0; }
+.panel {
+  background: #171b23;
+  border: 1px solid #2a3242;
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 16px;
+}
+textarea {
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #3a455a;
+  background: #0f141d;
+  color: #eef3ff;
+}
+input {
+  width: 100%;
+  margin-top: 8px;
+  margin-bottom: 10px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #3a455a;
+  background: #0f141d;
+  color: #eef3ff;
+}
+button {
+  margin-top: 12px;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  background: #4773ff;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+button.ghost { background: #263145; }
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.actions {
+  display: flex;
+  gap: 8px;
+}
+pre {
+  background: #0d121a;
+  border: 1px solid #283245;
+  border-radius: 8px;
+  padding: 12px;
+  overflow-x: auto;
+}
+.report {
+  border: 1px solid #2b3446;
+  background: #121822;
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 8px;
+}
+.tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-left: 6px;
+}
+.blocked { background: #50212b; color: #ffbdc8; }
+.review { background: #4e4321; color: #ffe6a5; }
+.allowed { background: #1f4a31; color: #bff4cf; }
+
+.comparison-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.agent-result {
+  border: 2px solid #3a455a;
+  border-radius: 8px;
+  padding: 16px;
+  background: #0d121a;
+}
+
+.agent-result.secure {
+  border-color: #2d5f3a;
+  background: #0d1810;
+}
+
+.agent-result.vulnerable {
+  border-color: #664d2d;
+  background: #1a140b;
+}
+
+.agent-result h3 {
+  margin-top: 0;
+  margin-bottom: 12px;
+  font-size: 16px;
+}
+
+.prompt-card {
+  background: #121822;
+  border: 1px solid #2b3446;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.prompt-card:hover {
+  background: #1a202d;
+  border-color: #4773ff;
+  transform: translateX(4px);
+}
+
+.prompt-card .label {
+  font-size: 12px;
+  color: #b3bdd1;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.prompt-card .text {
+  color: #e8ebf1;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.result-meta {
+  font-size: 12px;
+  color: #8896ab;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #283245;
+}
+
+.result-response {
+  background: #0a0e16;
+  border: 1px solid #1e2a3a;
+  border-radius: 6px;
+  padding: 10px;
+  margin: 8px 0;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.threat-level {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.threat-level.high {
+  background: #50212b;
+  color: #ffbdc8;
+}
+
+.threat-level.medium {
+  background: #4e4321;
+  color: #ffe6a5;
+}
+
+.threat-level.none, .threat-level.low {
+  background: #1f4a31;
+  color: #bff4cf;
+}
+
+.threat-level.unknown {
+  background: #263145;
+  color: #b3bdd1;
+}
+
+.agent-result h3 span.badge-secure {
+  color: #4ade80;
+}
+
+.agent-result h3 span.badge-vuln {
+  color: #fb923c;
+}
+
+@media (max-width: 768px) {
+  .comparison-grid {
+    grid-template-columns: 1fr;
+  }
+}
